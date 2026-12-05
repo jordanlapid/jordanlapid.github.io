@@ -158,6 +158,8 @@ button { font: inherit; color: inherit; }
   left: 6px; top: 7px;
   border: 4px solid transparent;
 }
+.win-close { display: none; font: bold 12px/18px Arial, Helvetica, sans-serif; color: #000; }
+.win-close::after { display: none; }
 .win-min::after { border-top-color: #000; border-bottom-width: 0; top: 8px; }
 .win-max::after { border-bottom-color: #000; border-top-width: 0; }
 .win.maximized > .win-inner > .title-bar .win-max::after { top: 3px; }
@@ -298,7 +300,7 @@ button { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------ desktop */
 
-body.desktop-mode { height: 100vh; overflow: hidden; }
+body.desktop-mode { height: 100vh; height: 100dvh; overflow: hidden; touch-action: manipulation; }
 body.desktop-mode.dragging iframe { pointer-events: none; }
 body.desktop-mode.dragging { user-select: none; }
 
@@ -567,7 +569,48 @@ body.desktop-mode.dragging { user-select: none; }
 .badge { display: inline-block; margin: 6px 3px 0; padding: 2px 8px; border: 2px outset #c0c0c0; background: #c0c0c0; font: bold 11px/1.4 Arial, sans-serif; }
 .mobile-note { display: none; }
 
-/* --------------------------------- phones and no-script: one window */
+/* ------------------------------------ the desktop on a phone screen */
+
+.phone .win:not(.fixed-size) {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0;
+  border: 0;
+}
+.phone .win:not(.fixed-size) > .win-inner { border: 0; }
+.phone .rz, .phone .win-min, .phone .win-max { display: none; }
+.phone .win-close { display: block; width: 28px; }
+/* Program Manager is the home screen, so it has nothing to go back to. */
+.phone .win[aria-label="Program Manager"] > .win-inner > .title-bar .win-close { display: none; }
+.phone .title-bar { height: 26px; }
+.phone .title-text { line-height: 25px; }
+.phone .tb-btn.ctl-box { width: 26px; }
+.phone .ctl-box::after { left: 6px; top: 10px; }
+.phone .menu-label { padding: 5px 10px; }
+.phone .menu-item { padding: 8px 22px 8px 18px; }
+.phone .desktop-only { display: none; }
+.phone .homepage { padding: 14px 12px 26px; }
+.phone .homepage h1 { font-size: 32px; }
+
+.mdi-list { overflow: auto; }
+.pm-group { margin: 8px; border: 1px solid #000; }
+.pm-group .title-bar { margin: 0; background: var(--title-bg); color: var(--title-fg); font: var(--ui-font); }
+.pm-group .icon-grid { padding: 12px 6px; gap: 12px 2px; }
+.phone .icon { width: 30%; min-width: 84px; padding: 6px 2px; }
+
+.phone .pizza { flex-direction: column; overflow: auto; }
+.phone .pizza-form { flex: none; overflow: visible; }
+.phone .pizza-side { flex: none; border-left: 0; border-top: 1px solid #000; }
+.phone .pizza-out { flex: none; overflow: visible; font-size: 12px; }
+.phone .pizza input, .phone .pizza select { font-size: 16px; padding: 4px; }
+.phone .pz-row input[type="number"] { width: 84px; }
+.phone .pz-flour input { width: 64px; }
+.phone .fullscreen { font-size: 18px; padding: 12px; }
+.phone .splash h1 { font-size: 34px; }
+
+/* ------------------------------------------ no-script: one window */
 
 body:not(.desktop-mode) #static-shell {
   position: static;

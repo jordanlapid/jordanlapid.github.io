@@ -23,8 +23,9 @@
     counter.textContent = String(4815 + visits).padStart(6, '0');
   }
 
-  var roomy = window.matchMedia('(min-width: 800px) and (min-height: 520px)').matches;
-  if (!roomy) return;
+  // On a phone the same desktop runs as a launcher: Program Manager is the
+  // home screen and every program opens full screen, one at a time.
+  var phone = !window.matchMedia('(min-width: 800px) and (min-height: 520px)').matches;
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -136,10 +137,11 @@
     b.type = 'button';
     b.innerHTML = icon;
     b.appendChild(el('span', null, label));
-    b.addEventListener('dblclick', onOpen);
+    if (phone) b.addEventListener('click', onOpen);
+    else b.addEventListener('dblclick', onOpen);
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); onOpen(); } });
     // There is no double-click on a touch screen, so one tap opens.
-    b.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') onOpen(); });
+    if (!phone) b.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') onOpen(); });
     return b;
   }
 
@@ -166,6 +168,11 @@
       minB.setAttribute('aria-label', 'Minimize');
       minB.addEventListener('click', function () { w.minimize(); });
       bar.appendChild(minB);
+      var closeB = el('button', 'tb-btn win-ctl win-close', 'X');
+      closeB.type = 'button';
+      closeB.setAttribute('aria-label', 'Close');
+      closeB.addEventListener('click', function () { w.close(); });
+      bar.appendChild(closeB);
       var maxB = el('button', 'tb-btn win-ctl win-max');
       maxB.type = 'button';
       maxB.setAttribute('aria-label', 'Maximize or restore');
@@ -221,7 +228,7 @@
     };
 
     w.minimize = function () {
-      if (w.minimized) return;
+      if (w.minimized || phone) return;
       w.minimized = true;
       win.hidden = true;
       win.classList.remove('active');
@@ -242,7 +249,7 @@
     };
 
     w.toggleMax = function () {
-      if (o.dialog) return;
+      if (o.dialog || phone) return;
       if (!w.maximized) {
         w.saved = { left: win.style.left, top: win.style.top, width: win.style.width, height: win.style.height };
         win.style.left = '0'; win.style.top = '0'; win.style.width = '100%'; win.style.height = '100%';
@@ -273,7 +280,7 @@
 
     // Drag by the title text.
     title.addEventListener('pointerdown', function (e) {
-      if (w.maximized || e.button !== 0) return;
+      if (phone || w.maximized || e.button !== 0) return;
       var sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       title.setPointerCapture(e.pointerId);
       document.body.classList.add('dragging');
@@ -288,7 +295,7 @@
       title.addEventListener('pointerup', up);
       title.addEventListener('pointercancel', up);
     });
-    title.addEventListener('dblclick', function () { w.toggleMax(); });
+    title.addEventListener('dblclick', function () { if (!phone) w.toggleMax(); });
 
     // Resize from any edge or corner.
     if (!o.dialog) {
@@ -379,6 +386,7 @@
   browserEl.remove();
   shell.remove();
   document.body.classList.add('desktop-mode');
+  if (phone) document.body.classList.add('phone');
 
   var desktopEl = el('div');
   desktopEl.id = 'desktop';
@@ -472,7 +480,9 @@
     var frame = el('iframe', 'doom-frame');
     frame.title = 'DOOM';
     frame.src = 'doom/index.html';
-    var status = el('div', 'status-bar', 'Arrows move  |  Ctrl fire  |  Space open  |  Shift run  |  Alt strafe  |  Esc menu  |  Click the game to play');
+    var status = el('div', 'status-bar', phone
+      ? 'Use the on-screen controls. Turn the phone sideways for a bigger picture.'
+      : 'Arrows move  |  Ctrl fire  |  Space open  |  Shift run  |  Alt strafe  |  Esc menu  |  Click the game to play');
     wrap.appendChild(frame);
     wrap.appendChild(status);
     var w = Math.min(646, view.width - 40);
@@ -549,7 +559,7 @@
     '',
     'HOW TO USE THIS DESKTOP',
     '',
-    '  * Double-click an icon to open it.',
+    phone ? '  * Tap an icon to open it.' : '  * Double-click an icon to open it.',
     '  * "My Resume" dials up the Information Superhighway',
     '    and loads my resume as a home page. You can save',
     '    it as a PDF from there.',
@@ -739,7 +749,7 @@
   pmBody.style.cssText = 'flex:1;display:flex;flex-direction:column;min-height:0';
   var mdiEl = el('div', 'mdi');
   pmBody.appendChild(mdiEl);
-  pmBody.appendChild(el('div', 'pm-status', 'Double-click an icon to open it.'));
+  pmBody.appendChild(el('div', 'pm-status', phone ? 'Tap an icon to open it.' : 'Double-click an icon to open it.'));
 
   var groups = {};
   var pmW = Math.min(520, view.width - 40), pmH = Math.min(400, view.height - 90);
@@ -768,10 +778,22 @@
   });
 
   var mdi = makeContainer(mdiEl);
+  if (phone) mdiEl.classList.add('mdi-list');
 
   function makeGroup(name, x, y, w, h, icons) {
     var grid = el('div', 'icon-grid');
     icons.forEach(function (i) { grid.appendChild(makeIcon(i[0], i[1], i[2])); });
+    if (phone) {
+      // No room for overlapping group windows: stack the groups instead.
+      var panel = el('section', 'pm-group');
+      var head = el('h2', 'title-bar');
+      head.appendChild(el('span', 'title-text', name));
+      panel.appendChild(head);
+      panel.appendChild(grid);
+      mdiEl.insertBefore(panel, mdi.tray);
+      groups[name] = { restore: function () { panel.scrollIntoView(); } };
+      return groups[name];
+    }
     var g = createWindow({
       container: mdi, title: name, icon: ICONS.group, width: w, height: h, x: x, y: y,
       minWidth: 150, minHeight: 100, content: grid,
@@ -786,13 +808,18 @@
     return window.PizzaCalc.open({ el: el, createWindow: createWindow, dialog: dialog, desktop: desktop, view: view, onClose: gone });
   });
 
-  makeGroup('Games', 180, 160, 170, 130, [[ICONS.doom, 'DOOM', launchDoom]]);
-  if (window.PizzaCalc) makeGroup('Accessories', 8, 160, 165, 130, [[window.PizzaCalc.icon, 'PizzaCalc', launchPizza]]);
-  makeGroup('Main', 8, 8, 330, 140, [
-    [ICONS.web, 'My Resume', launchResume],
-    [ICONS.notepad, 'Read Me', launchReadme],
-    [ICONS.control, 'Control Panel', launchControl]
-  ]);
+  var groupSpecs = [
+    ['Games', 180, 160, 170, 130, [[ICONS.doom, 'DOOM', launchDoom]]],
+    ['Accessories', 8, 160, 165, 130, window.PizzaCalc ? [[window.PizzaCalc.icon, 'PizzaCalc', launchPizza]] : []],
+    ['Main', 8, 8, 330, 140, [
+      [ICONS.web, 'My Resume', launchResume],
+      [ICONS.notepad, 'Read Me', launchReadme],
+      [ICONS.control, 'Control Panel', launchControl]
+    ]]
+  ];
+  // Windows are created back to front; the phone's list reads top to bottom.
+  if (phone) groupSpecs.reverse();
+  groupSpecs.forEach(function (g) { if (g[5].length) makeGroup.apply(null, g); });
 
   // ---- Boot sequence, splash and the command prompt
 
@@ -816,7 +843,7 @@
   function boot(done) {
     var screen = el('div', 'fullscreen');
     var out = el('span');
-    var hint = el('div', 'hint', 'Press any key to skip');
+    var hint = el('div', 'hint', phone ? 'Tap to skip' : 'Press any key to skip');
     screen.appendChild(out);
     screen.appendChild(hint);
     document.body.appendChild(screen);
@@ -856,10 +883,10 @@
     var screen = el('div', 'fullscreen');
     var out = el('span', 'cursor');
     var typed = '';
-    function render() { out.textContent = 'Thanks for visiting.\n\nType WIN and press Enter to return to the desktop.\n\nC:\\>' + typed; }
+    function render() { out.textContent = 'Thanks for visiting.\n\n' + (phone ? 'Tap anywhere' : 'Type WIN and press Enter') + ' to return to the desktop.\n\nC:\\>' + typed; }
     render();
     screen.appendChild(out);
-    screen.appendChild(el('div', 'hint', 'Or click anywhere'));
+    screen.appendChild(el('div', 'hint', phone ? 'Tap anywhere to return' : 'Or click anywhere'));
     document.body.appendChild(screen);
     function back() {
       document.removeEventListener('keydown', onKey, true);
@@ -887,7 +914,6 @@
 
   function ready() {
     overlayUp = false;
-    launchReadme();
     resetIdle();
   }
 

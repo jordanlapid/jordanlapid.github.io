@@ -12,8 +12,40 @@
     /* 320x200 was shown on 4:3 monitors, so keep that shape. */
     aspect-ratio: 4 / 3;
     width: min(100vw, 133.333vh);
+    max-height: 100vh;
     image-rendering: pixelated;
     outline: none;
+  }
+  /* Touch controls, shown only on touch screens. */
+  #pad { display: none; }
+  body.touch { flex-direction: column; justify-content: flex-start; }
+  body.touch canvas { flex: none; }
+  body.touch #pad {
+    flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; gap: 8px; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  #stick {
+    position: relative; flex: none; width: 120px; height: 120px; border-radius: 50%;
+    background: #2a2a2a; border: 2px solid #777; touch-action: none;
+  }
+  #stick::before, #stick::after { content: ""; position: absolute; background: #777; }
+  #stick::before { left: 50%; top: 14px; bottom: 14px; width: 2px; margin-left: -1px; }
+  #stick::after { top: 50%; left: 14px; right: 14px; height: 2px; margin-top: -1px; }
+  #knob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #c0c0c0; border: 2px solid #fff; z-index: 1; }
+  #small { display: flex; flex-direction: column; gap: 8px; }
+  #actions { display: grid; grid-template-columns: 64px 64px; gap: 8px; }
+  .tbtn {
+    min-width: 56px; min-height: 46px; padding: 0 4px; border: 2px solid #777; border-radius: 8px;
+    background: #2a2a2a; color: #ddd; font: bold 13px Arial, Helvetica, sans-serif; touch-action: none;
+  }
+  .tbtn.on { background: #a00000; border-color: #fff; color: #fff; }
+  #fire { grid-column: 1 / 3; min-height: 62px; background: #600000; }
+  @media (orientation: landscape) {
+    body.touch { flex-direction: row; justify-content: center; }
+    body.touch canvas { width: min(100vw, 133.333vh); }
+    body.touch #pad { position: absolute; inset: 0; padding: 10px 18px; align-items: flex-end; pointer-events: none; }
+    body.touch #pad > * { pointer-events: auto; opacity: 0.6; }
+    #small { flex-direction: row; align-self: flex-start; margin: 0 auto; }
   }
   #status {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -23,6 +55,21 @@
 </head>
 <body>
 <canvas id="screen" tabindex="0" aria-label="DOOM game screen"></canvas>
+<div id="pad" aria-label="Touch controls">
+  <div id="stick" aria-label="Move and turn"><div id="knob"></div></div>
+  <div id="small">
+    <button class="tbtn" type="button" data-key="27">Menu</button>
+    <button class="tbtn" type="button" data-key="13">Enter</button>
+    <button class="tbtn" type="button" data-key="9">Map</button>
+  </div>
+  <div id="actions">
+    <button class="tbtn" type="button" id="fire" data-key="163">Fire</button>
+    <button class="tbtn" type="button" data-key="162">Use</button>
+    <button class="tbtn" type="button" id="weapon">Weapon</button>
+    <button class="tbtn" type="button" id="run">Run</button>
+    <button class="tbtn" type="button" data-key="121">Yes</button>
+  </div>
+</div>
 <div id="status">Loading DOOM&hellip;</div>
 <script>
   var statusEl = document.getElementById('status');
@@ -64,6 +111,77 @@
     down = {};
   });
   canvas.addEventListener('mousedown', function () { window.focus(); canvas.focus(); });
+
+  // ---- Touch controls
+  function send(pressed, key) { if (Module._web_key) Module._web_key(pressed, key); }
+
+  if ('ontouchstart' in window || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) {
+    document.body.classList.add('touch');
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    // Plain hold-to-press buttons.
+    Array.prototype.forEach.call(document.querySelectorAll('.tbtn[data-key]'), function (b) {
+      var key = parseInt(b.getAttribute('data-key'), 10), held = false, since = 0;
+      function press(e) { e.preventDefault(); if (held) return; held = true; since = Date.now(); b.classList.add('on'); b.setPointerCapture(e.pointerId); send(1, key); }
+      function release() {
+        if (!held) return;
+        held = false;
+        b.classList.remove('on');
+        // The game reads keys once per tick, so a very quick tap must be
+        // held long enough for a tick to see it.
+        setTimeout(function () { if (!held) send(0, key); }, Math.max(0, 90 - (Date.now() - since)));
+      }
+      b.addEventListener('pointerdown', press);
+      b.addEventListener('pointerup', release);
+      b.addEventListener('pointercancel', release);
+    });
+
+    // Run is a toggle, so it does not need a third thumb.
+    var runBtn = document.getElementById('run'), running = false;
+    runBtn.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      running = !running;
+      runBtn.classList.toggle('on', running);
+      send(running ? 1 : 0, 0xb6);
+    });
+
+    // Weapon steps through the number keys.
+    var weapon = 2;
+    document.getElementById('weapon').addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      weapon = weapon >= 7 ? 1 : weapon + 1;
+      var k = 48 + weapon;
+      send(1, k);
+      setTimeout(function () { send(0, k); }, 80);
+    });
+
+    // The stick: forward and back to move, left and right to turn.
+    var stick = document.getElementById('stick'), knob = document.getElementById('knob');
+    var dirs = { up: 0xad, down: 0xaf, left: 0xac, right: 0xae }, active = {};
+    function setDir(name, on) {
+      if (!!active[name] === on) return;
+      active[name] = on;
+      send(on ? 1 : 0, dirs[name]);
+    }
+    function track(e) {
+      var r = stick.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var max = r.width / 2 - 18, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var kx = dx * Math.min(1, max / len), ky = dy * Math.min(1, max / len);
+      knob.style.transform = 'translate(' + kx + 'px,' + ky + 'px)';
+      var dead = r.width * 0.14;
+      setDir('up', dy < -dead); setDir('down', dy > dead);
+      setDir('left', dx < -dead); setDir('right', dx > dead);
+    }
+    function letGo() {
+      knob.style.transform = '';
+      for (var name in dirs) setDir(name, false);
+    }
+    stick.addEventListener('pointerdown', function (e) { e.preventDefault(); stick.setPointerCapture(e.pointerId); track(e); });
+    stick.addEventListener('pointermove', function (e) { if (stick.hasPointerCapture(e.pointerId)) track(e); });
+    stick.addEventListener('pointerup', letGo);
+    stick.addEventListener('pointercancel', letGo);
+  }
 
   function tellParent(type) {
     if (window.parent !== window) window.parent.postMessage({ source: 'doom', type: type }, location.origin);

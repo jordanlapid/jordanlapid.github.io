@@ -27,25 +27,83 @@
       protein: [13, 14, 15], idealTemp: [500, 550] }
   };
 
-  // Protein as published by the miller where I could find it. "approx"
-  // marks figures that came from retailers, forums or a stated range.
-  // Lots vary, so the bag in your kitchen is the better authority.
+  // Protein percentages, gathered from millers' pages and spec sheets where
+  // possible, then retailers and test kitchens. "approx" (shown as ~) marks
+  // a figure that is the middle of a stated range, comes from a forum, or
+  // had conflicting sources. Lots vary, so the bag or spec sheet in your
+  // kitchen is the better authority; "Other" takes any number.
+  function F(brand, id, name, protein, approx, generic) {
+    return { brand: brand, id: id, name: name, protein: protein, approx: !!approx, generic: !!generic };
+  }
+  var KA = 'King Arthur', GM = 'General Mills', GOLD = 'Gold Medal', CAPUTO = 'Caputo', CM = 'Central Milling';
   var FLOURS = [
-    { id: 'ka-bread', name: 'King Arthur Bread', protein: 12.7 },
-    { id: 'ka-ap', name: 'King Arthur All-Purpose', protein: 11.7 },
-    { id: 'ka-hg', name: 'King Arthur High-Gluten', protein: 14.2 },
-    { id: 'ka-00', name: 'King Arthur 00 Pizza', protein: 11.0 },
-    { id: 'all-trumps', name: 'General Mills All Trumps', protein: 14.2 },
-    { id: 'gm-ap', name: 'Gold Medal All-Purpose', protein: 10.5 },
-    { id: 'gm-bread', name: 'Gold Medal Better for Bread', protein: 12.0, approx: true },
-    { id: 'pillsbury-bread', name: 'Pillsbury Best Bread', protein: 12.9, approx: true },
-    { id: 'caputo-pizzeria', name: 'Caputo Pizzeria (blue)', protein: 12.5 },
-    { id: 'caputo-cuoco', name: "Caputo Chef's / Cuoco (red)", protein: 13.0, approx: true },
-    { id: 'caputo-manitoba', name: 'Caputo Manitoba Oro', protein: 14.0 },
-    { id: 'caputo-americana', name: 'Caputo Americana', protein: 14.25, approx: true },
-    { id: 'brm-artisan', name: "Bob's Red Mill Artisan Bread", protein: 13.0, approx: true },
-    { id: 'cm-high-mountain', name: 'Central Milling High Mountain', protein: 13.5, approx: true },
-    { id: 'vwg', name: 'Vital wheat gluten', protein: 77, approx: true },
+    F(KA, 'ka-ap', 'All-Purpose', 11.7),
+    F(KA, 'ka-bread', 'Bread', 12.7),
+    F(KA, 'ka-hg', 'High-Gluten', 14.2),
+    F(KA, 'ka-00', '00 Pizza', 11.0),
+    F(KA, 'ka-org-bread', 'Organic Bread', 12.7),
+    F(KA, 'ka-ww', 'Whole Wheat', 13.2),
+    F(KA, 'ka-www', 'White Whole Wheat', 12.2, true),
+    F(KA, 'ka-lancelot', 'Sir Lancelot', 14.0),
+    F(KA, 'ka-galahad', 'Sir Galahad', 11.7),
+    F(KA, 'ka-patent', 'Special Patent', 12.7),
+
+    F(GM, 'all-trumps', 'All Trumps (bromated or unbromated)', 14.2),
+    F(GM, 'gm-remarkable', 'Remarkable', 13.6),
+    F(GM, 'gm-full-strength', 'Full Strength', 12.6),
+    F(GM, 'gm-superlative', 'Superlative', 12.6, true),
+    F(GM, 'gm-harvest-king', 'Harvest King', 12.0),
+    F(GM, 'gm-neapolitan', 'Neapolitan', 12.0),
+
+    F(GOLD, 'gm-ap', 'All-Purpose', 10.5),
+    F(GOLD, 'gm-bread', 'Better for Bread', 12.0, true),
+
+    F(CAPUTO, 'caputo-pizzeria', 'Pizzeria (blue)', 12.5),
+    F(CAPUTO, 'caputo-cuoco', "Chef's / Cuoco / Saccorosso (red)", 13.0, true),
+    F(CAPUTO, 'caputo-classica', 'Classica', 12.0),
+    F(CAPUTO, 'caputo-nuvola', 'Nuvola', 12.5),
+    F(CAPUTO, 'caputo-nuvola-super', 'Nuvola Super', 13.5),
+    F(CAPUTO, 'caputo-manitoba', 'Manitoba Oro', 14.0),
+    F(CAPUTO, 'caputo-americana', 'Americana', 14.25, true),
+    F(CAPUTO, 'caputo-americana-super', 'Americana Super', 15.25),
+    F(CAPUTO, 'caputo-tipo1', 'Tipo 1', 13.0, true),
+    F(CAPUTO, 'caputo-semola', 'Semola Rimacinata', 12.5, true),
+
+    F('Other Italian', 'stagioni-napoletana', 'Le 5 Stagioni Napoletana', 13.0, false, true),
+    F('Other Italian', 'stagioni-superiore', 'Le 5 Stagioni Superiore', 13.0, false, true),
+    F('Other Italian', 'polselli-classica', 'Polselli Classica', 12.0, true, true),
+    F('Other Italian', 'polselli-super', 'Polselli Super', 15.5, true, true),
+    F('Other Italian', 'grassi-00', 'Molino Grassi 00', 12.0, false, true),
+    F('Other Italian', 'petra-5063', 'Petra 5063', 12.7, false, true),
+    F('Other Italian', 'petra-0102hp', 'Petra 0102 HP', 13.5, false, true),
+    F('Other Italian', 'dallagiovanna-napoletana', 'Dallagiovanna La Napoletana', 12.0, true, true),
+    F('Other Italian', 'pasini-verde', 'Molino Pasini Verde', 12.6, true, true),
+
+    F(CM, 'cm-high-mountain', 'Organic High Mountain', 13.5),
+    F(CM, 'cm-00-normal', 'Organic Type 00 Normal', 11.2),
+    F(CM, 'cm-abc-plus', 'Artisan Bakers Craft Plus', 11.5, true),
+    F(CM, 'cm-gemignani', 'Tony Gemignani Type 00', 14.0, true),
+
+    F('Other American', 'brm-artisan', "Bob's Red Mill Artisan Bread", 13.0, true, true),
+    F('Other American', 'brm-ap', "Bob's Red Mill All-Purpose", 11.0, true, true),
+    F('Other American', 'pillsbury-ap', 'Pillsbury Best All-Purpose', 10.5, true, true),
+    F('Other American', 'heckers-ap', 'Heckers / Ceresota All-Purpose', 11.55, true, true),
+    F('Other American', 'tj-ap', "Trader Joe's All-Purpose", 11.8, true, true),
+    F('Other American', 'white-lily-ap', 'White Lily All-Purpose', 7.75, true, true),
+    F('Other American', 'kyrol', 'Ardent Mills Kyrol', 14.0, true, true),
+    F('Other American', 'power', 'Grain Craft / Pendleton Power', 13.0, true, true),
+    F('Other American', 'bouncer', 'Bay State Bouncer', 13.8, true, true),
+    F('Other American', 'giustos-hp', "Giusto's High Performer", 13.25, true, true),
+
+    F('British', 'shipton-no4', 'Shipton Mill Strong White No. 4', 12.0, false, true),
+    F('British', 'marriages-strong', "Marriage's Premier Strong White", 13.0, false, true),
+
+    F('Additions (typical values)', 'vwg', 'Vital wheat gluten', 75, true, true),
+    F('Additions (typical values)', 'whole-wheat', 'Whole wheat', 14.0, true, true),
+    F('Additions (typical values)', 'semolina', 'Semolina / durum', 13.0, true, true),
+    F('Additions (typical values)', 'spelt', 'Whole spelt', 12.0, true, true),
+    F('Additions (typical values)', 'rye', 'Dark rye', 10.0, true, true),
+
     { id: 'custom', name: 'Other (enter protein)', protein: 12.0, custom: true }
   ];
 
@@ -398,7 +456,7 @@
       yeast: 'idy', method: 'cold', hours: 48, roomTempF: 70,
       preferment: 'none', prefShare: 20,
       surface: 'steel', tempF: 550, bakeAt: '',
-      flours: [{ id: 'ka-bread', name: 'King Arthur Bread', protein: 12.7, percent: 100 }]
+      flours: []
     };
 
     var wrapEl = el('div', 'pizza');
@@ -488,7 +546,7 @@
 
     function flourById(id) { return FLOURS.filter(function (f) { return f.id === id; })[0]; }
     // Brand names are left off inside a brand's own group, so put them back.
-    function flourLabel(f) { return f.brand && f.name.indexOf(f.brand) !== 0 && !f.generic ? f.brand + ' ' + f.name : f.name; }
+    function flourLabel(f) { return (f.brand && !f.generic ? f.brand + ' ' + f.name : f.name).replace(/ \(.*\)$/, ''); }
     function flourRow(id, percent) { var f = flourById(id); return { id: f.id, name: flourLabel(f), protein: f.protein, percent: percent }; }
 
     function drawFlours() {
@@ -547,10 +605,9 @@
     addBtn.addEventListener('click', function () {
       // Offer a flour on the other side of the target from the current blend.
       var target = STYLES[state.style].protein[1];
-      var pick = blendProtein(state.flours) >= target ? 'ka-ap' : 'ka-hg';
-      if (state.flours.some(function (r) { return r.id === pick; })) pick = 'all-trumps';
-      var f = flourById(pick);
-      state.flours.push({ id: f.id, name: f.name, protein: f.protein, percent: 0 });
+      var pick = blendProtein(state.flours) >= target ? 'ka-ap' : 'all-trumps';
+      if (state.flours.some(function (r) { return r.id === pick; })) pick = 'ka-bread';
+      state.flours.push(flourRow(pick, 0));
       blendMessage = 'Choose the second flour, then press Blend to target.';
       drawFlours(); update();
     });
@@ -687,7 +744,7 @@
       menus: [
         { label: 'File', items: [
           { label: 'Print Recipe...', action: printRecipe },
-          { label: 'Reset', action: function () { state.flours = [{ id: 'ka-bread', name: 'King Arthur Bread', protein: 12.7, percent: 100 }]; drawFlours(); ctl.style.value = 'ny'; applyStyle('ny'); } },
+          { label: 'Reset', action: function () { state.flours = [flourRow('all-trumps', 100)]; drawFlours(); ctl.style.value = 'ny'; applyStyle('ny'); } },
           '-',
           { label: 'Exit', action: function () { win.close(); } }
         ] },
@@ -696,7 +753,8 @@
             api.dialog({ title: 'About Flour', width: 440, lines: [
               'Flour bags list protein, not gluten. Gluten forms from part of that protein when the flour is wetted and worked, so protein is the practical stand-in for strength: more protein gives a chewier crust that stretches thinner without tearing.',
               'Each style has a protein range it works best in. Blend to target mixes your weakest and strongest flour to land on the middle of that range.',
-              'Figures marked ~ are approximate. Protein varies by lot, and Italian flours are better described by their W rating, so trust the bag in your kitchen and use "Other" to enter its number.'] });
+              'Figures marked ~ are approximate: the middle of a published range, or a number that sources disagree on. Protein varies by lot, and Italian flours are better described by their W rating, so trust the bag or spec sheet in your kitchen and use "Other" to enter its number.',
+              'Whole wheat, rye and spelt have plenty of protein but form weaker gluten than white flour, and vital wheat gluten is nearly all protein. Blend those by taste, not by the target.'] });
           } },
           { label: 'About PizzaCalc...', action: function () {
             api.dialog({ title: 'About PizzaCalc', icon: ICON, width: 400, lines: [
@@ -709,6 +767,7 @@
       onClose: api.onClose
     });
 
+    state.flours = [flourRow('all-trumps', 100)];
     drawFlours();
     sync();
     return win;

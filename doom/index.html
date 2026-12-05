@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOM (shareware)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    display: block;
+    /* 320x200 was shown on 4:3 monitors, so keep that shape. */
+    aspect-ratio: 4 / 3;
+    width: min(100vw, 133.333vh);
+    image-rendering: pixelated;
+    outline: none;
+  }
+  #status {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #aaa; font: 16px/1.4 "Courier New", monospace; text-align: center; padding: 16px;
+  }
+</style>
+</head>
+<body>
+<canvas id="screen" tabindex="0" aria-label="DOOM game screen"></canvas>
+<div id="status">Loading DOOM&hellip;</div>
+<script>
+  var statusEl = document.getElementById('status');
+  var canvas = document.getElementById('screen');
+
+  // DOOM key codes, from doomkeys.h in the engine source.
+  var KEYS = {
+    ArrowRight: 0xae, ArrowLeft: 0xac, ArrowUp: 0xad, ArrowDown: 0xaf,
+    Comma: 0xa0, Period: 0xa1, Space: 0xa2,
+    ControlLeft: 0xa3, ControlRight: 0xa3,
+    Escape: 27, Enter: 13, NumpadEnter: 13, Tab: 9, Backspace: 0x7f,
+    ShiftLeft: 0xb6, ShiftRight: 0xb6, AltLeft: 0xb8, AltRight: 0xb8,
+    F1: 0xbb, F2: 0xbc, F3: 0xbd, F4: 0xbe, F5: 0xbf, F6: 0xc0,
+    F7: 0xc1, F8: 0xc2, F9: 0xc3, F10: 0xc4, F11: 0xd7, F12: 0xd8,
+    Equal: 0x3d, Minus: 0x2d, Pause: 0xff
+  };
+
+  function doomKey(e) {
+    if (KEYS[e.code] !== undefined) return KEYS[e.code];
+    if (/^Key[A-Z]$/.test(e.code)) return e.code.charCodeAt(3) + 32;
+    if (/^Digit[0-9]$/.test(e.code)) return e.code.charCodeAt(5);
+    return 0;
+  }
+
+  var down = {};
+  function onKey(pressed, e) {
+    var k = doomKey(e);
+    if (!k || !Module._web_key) return;
+    e.preventDefault();
+    if (pressed && e.repeat) return;
+    if (pressed) down[e.code] = k; else delete down[e.code];
+    Module._web_key(pressed, k);
+  }
+  window.addEventListener('keydown', function (e) { onKey(1, e); });
+  window.addEventListener('keyup', function (e) { onKey(0, e); });
+  // Release everything when focus leaves, so no key stays stuck down.
+  window.addEventListener('blur', function () {
+    for (var code in down) Module._web_key(0, down[code]);
+    down = {};
+  });
+  canvas.addEventListener('mousedown', function () { window.focus(); canvas.focus(); });
+
+  function tellParent(type) {
+    if (window.parent !== window) window.parent.postMessage({ source: 'doom', type: type }, location.origin);
+  }
+
+  var Module = {
+    canvas: canvas,
+    print: function () {},
+    printErr: function (t) { console.warn(t); },
+    setStatus: function (t) { if (t) statusEl.textContent = 'Loading DOOM… ' + t.replace(/^Downloading data\.\.\.\s*/, ''); },
+    onRuntimeInitialized: function () { statusEl.remove(); canvas.focus(); tellParent('ready'); },
+    quit: function () { tellParent('quit'); },
+    onAbort: function () { tellParent('quit'); }
+  };
+  window.addEventListener('error', function () {
+    if (statusEl.isConnected) statusEl.textContent = 'DOOM could not be loaded in this browser.';
+  });
+</script>
+<script src="doom.js"></script>
+</body>
+</html>

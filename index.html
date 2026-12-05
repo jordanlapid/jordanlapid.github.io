@@ -1,457 +1,155 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-<!--[if IE 9]>         <html class="ie9"> <![endif]-->
-<!-- Meta Data -->
-<!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-<meta charset="utf-8" />
-<title>Jordan Lapid</title>
-<!--Favicon-->
-<link rel="shortcut icon" type="image/png" href="images/favicons/favicon-16x16.png" sizes="16x16">
-<link rel="shortcut icon" href="images/favicons/favicon-16x16.ico" type="image/x-icon"/>
-<link rel="apple-touch-icon" sizes="144x144" href="images/favicons/apple-touch-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="114x114" href="images/favicons/apple-touch-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="72x72" href="images/favicons/apple-touch-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="57x57" href="images/favicons/apple-touch-icon-57x57.png">
-<!--Loader-->
-<link rel="stylesheet" href="css/preloader/preloader.css" type="text/css" />
-<!--Framework Styles-->
-<link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" type="text/css" />
-<!--Fonts Styles-->
-<link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css?family=Raleway:400,600,700,800' rel='stylesheet' type='text/css'>
-<!--Icons Styles-->
-<link rel="stylesheet" href="css/icons/font-awesome.min.css" type="text/css" />
-<link rel="stylesheet" href="css/icons/ionicons.min.css" type="text/css" />
-<!--animation-->
-<link rel="stylesheet" href="css/animate.css" type="text/css" />
-<!--Venders Styles-->
-<link rel="stylesheet" href="css/owl/owl.carousel.css" type="text/css" />
-<link rel="stylesheet" href="css/cubeportfolio/cubeportfolio.min.css" type="text/css" />
-<link rel="stylesheet" href="css/nav/navigation-top.css" type="text/css" />
-<link rel="stylesheet" href="css/scrollbar/jquery.mCustomScrollbar.css" type="text/css" />
-<link rel="stylesheet" href="css/popup/magnific-popup.css" type="text/css" />
-<link rel="stylesheet" href="css/animated-headlines/animated-headlines.css" type="text/css" />
-
-<!--Default Styles-->
-<link rel="stylesheet" href="css/styles.css" type="text/css" />
-<!-- LESS stylesheet for managing color presets -->
-<link rel="stylesheet" type="text/css" href="css/theme.css">
-<link rel="stylesheet" type="text/css" href="css/themes/default.css" data-color="" id="theme">
-
-<!--Responsive Styles-->
-<link rel="stylesheet" href="css/responsive.css" type="text/css" />
-
-<!--HTML5 JS-->
-<!--[if lt IE 9]>
-    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan Lapid | Senior Software Engineer</title>
+<meta name="description" content="Jordan Lapid is a senior software engineer in San Diego building production software, data platforms and AI systems. Resume and contact details, served on a retro desktop.">
+<meta property="og:title" content="Jordan Lapid | Senior Software Engineer">
+<meta property="og:description" content="Resume and contact details, served on a retro desktop.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23c0c0c0'/%3E%3Crect x='1' y='1' width='14' height='14' fill='%23fff' stroke='%23000'/%3E%3Crect x='1' y='1' width='14' height='4' fill='%23000080'/%3E%3Crect x='3' y='7' width='4' height='3' fill='%23f00'/%3E%3Crect x='9' y='7' width='4' height='3' fill='%23080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/win31.css">
+<script>
+  // Apply the saved colour scheme before first paint.
+  try {
+    var s = localStorage.getItem('scheme');
+    if (s) document.documentElement.setAttribute('data-scheme', s);
+  } catch (e) {}
+</script>
 </head>
-<body id="page" data-spy="scroll" data-target=".navbar-nav" data-offset="80" class="appear-animate">
+<body>
 
-<!-- Preloader
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-<div class="ip-header">
-  <div class="ip-logo"> <img class="preloaderLogo center-block" src="images/logo/logo-black.png" alt="preloader"> </div>
-  <div class="ip-loader"> <svg class="ip-inner" width="60px" height="60px" viewBox="0 0 80 80">
-    <path class="ip-loader-circlebg center-block" d="M40,10C57.351,10,71,23.649,71,40.5S57.351,71,40.5,71 S10,57.351,10,40.5S23.649,10,40.5,10z"/>
-    <path id="ip-loader-circle" class="ip-loader-circle" d="M40,10C57.351,10,71,23.649,71,40.5S57.351,71,40.5,71 S10,57.351,10,40.5S23.649,10,40.5,10z"/>
-    </svg> </div>
-</div>
-<!--/ Preloader--> 
+<!-- On phones, and without JavaScript, this one window is the whole site.
+     On larger screens js/desktop.js lifts its contents into the desktop. -->
+<div id="static-shell" class="win static">
+  <div class="win-inner">
+    <div class="title-bar"><span class="tb-btn ctl-box" aria-hidden="true"></span><span class="title-text">WebCruiser - [Jordan Lapid's Home Page]</span></div>
+    <div id="browser" class="browser">
+      <div class="toolbar">
+        <button class="btn desktop-only" type="button" disabled>Back</button>
+        <button class="btn desktop-only" type="button" disabled>Forward</button>
+        <button class="btn desktop-only" type="button" data-act="home">Home</button>
+        <button class="btn desktop-only" type="button" data-act="reload">Reload</button>
+        <a class="btn" href="resume/resume.pdf" target="_blank" rel="noopener">Print</a>
+        <a class="btn" href="resume/resume.pdf" download="Jordan-Lapid-Resume.pdf">Save PDF</a>
+        <a class="btn" href="mailto:jordanlapid@gmail.com">Mail</a>
+        <span class="gap"></span>
+        <span class="throbber" aria-hidden="true">W</span>
+      </div>
+      <div class="location"><span>Location:</span><span class="field">https://jordanlapid.github.io/</span></div>
+      <div class="viewport" tabindex="0">
+        <main class="homepage" id="resume">
+          <div class="marquee no-print" aria-hidden="true"><span>*** Welcome to Jordan's corner of the World Wide Web! *** Senior Software Engineer *** AI systems, data platforms and full-stack software *** Thanks for stopping by! ***</span></div>
 
+          <h1>Jordan Lapid</h1>
+          <p class="tagline">Senior Software Engineer &middot; San Diego, CA</p>
+          <p class="contact">
+            <a href="mailto:jordanlapid@gmail.com">jordanlapid@gmail.com</a> |
+            <a href="https://linkedin.com/in/jordanlapid">linkedin.com/in/jordanlapid</a> |
+            <a href="https://github.com/jordanlapid">github.com/jordanlapid</a>
+          </p>
+          <p class="downloads no-print">
+            <a class="btn" href="resume/resume.pdf" download="Jordan-Lapid-Resume.pdf">Download resume (PDF)</a>
+          </p>
+          <p class="mobile-note no-print">Visit on a computer for the full retro desktop, including a game of DOOM.</p>
 
+          <div class="construction no-print" aria-hidden="true"><b>THIS PAGE IS ALWAYS UNDER CONSTRUCTION</b></div>
 
-<!-- Header
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-<header> 
-  <!--Navigation-->
-  <nav id="nav-top">
-    <div class="navbar navbar-nav navbar-fixed-top" role="navigation">
-      <div class="container-fluid">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse"> <span></span> <span></span> <span></span> </button>
-          <!-- <a class="navbar-brand overlay-header-logo" href="#home"> <img src="images/logo/logo.png" alt="logo" role="banner"></a>  -->
-          <!-- <a class="navbar-brand normal-header-logo" href="#home"> <img src="images/logo/logo-black.png" alt="logo" role="banner"></a>  -->
-        </div>
-        <div class="collapse navbar-collapse navbar-right" id="navigation-menu">
-          <ul class="nav navbar-nav">
-            <li class="active home"><a href="#home">Home</a></li>
-            <li><a href="#about-us">About</a></li>
-           <!-- <li><a href="#portfolio">Samples</a></li> -->
-            <li><a href="#contact">Contact</a></li>
+          <h2>Summary</h2>
+          <p>Senior Software Engineer with 10+ years building production software, data platforms, and AI systems in healthcare, financial services, and government. Currently ships a production LLM voice companion for patients and caregivers end to end: Python AI engine, Java platform services on AWS, and web and Android clients. Experienced in model routing, prompt and context design, tool calling, automated evaluation, and fallback guardrails for LLM applications, plus ML feature platforms serving 1,500+ production features. Combines hands-on engineering with a consultative approach to turn business workflows into reliable, measurable software.</p>
+
+          <h2>Skills</h2>
+          <dl>
+            <dt>AI / LLM engineering</dt>
+            <dd>LLM application design, prompt and persona engineering, tool calling, context and session-state management, per-task model routing, automated evaluation harnesses, fallback and recovery guardrails, token and cost budgeting, reasoning-model handling, realtime speech-to-speech prototyping, wake-word model training</dd>
+            <dt>Languages</dt>
+            <dd>Python, Java, TypeScript/JavaScript, SQL</dd>
+            <dt>Backend and cloud</dt>
+            <dd>FastAPI, REST APIs, async and streaming services, AWS (App Runner, CodeBuild, DynamoDB, S3, Lambda, CloudWatch), Docker, Kubernetes, Terraform, GitHub Actions, CI/CD</dd>
+            <dt>Data and ML</dt>
+            <dd>Feature stores, Snowflake, Snowpark, Postgres, SQL Server, dbt, Pandas, Polars, DuckDB, Hamilton, scikit-learn, Metaflow, Monte Carlo, Datadog, Tableau</dd>
+            <dt>Frontend and mobile</dt>
+            <dd>Vue 3, Ionic, Capacitor (Android), Pinia, Vite, Tailwind, Vitest</dd>
+            <dt>Ways of working</dt>
+            <dd>AI-assisted development (Claude Code) as a core workflow, pull-request review, requirements workshops, client training</dd>
+          </dl>
+
+          <h2>Professional Experience</h2>
+
+          <h3>Software Engineer, AI and Full-Stack (Consultant) <span class="when">| Nov 2025 &ndash; present</span></h3>
+          <p class="where">AivaCare (Givatar, Inc.) <span>| Remote</span></p>
+          <p>AivaCare is an AI voice companion on a tablet that runs wellness check-ins and conversation with patients and reports to their caregivers and care network.</p>
+          <ul>
+            <li>Build and operate the <b>production LLM conversation engine</b> (Python, FastAPI, async and streaming) behind patient wellness check-ins, general chat, games, and caregiver reports and alerts</li>
+            <li>Designed <b>per-task model routing</b> and a <b>prompt-ownership contract</b> between the Java platform and the AI engine: personas sent as system prompts, conversation history isolated by session type, and tool calling (live weather, air quality, time) limited to the flows that need it</li>
+            <li>Built an <b>automated before/after evaluation harness</b> with simulated patient personas, paired runs, a measured noise floor, and zero-tolerance safety gates (for example, a patient mentioning 911); used it to gate every model and prompt change</li>
+            <li>Engineered <b>reliability guardrails for reasoning models</b>: a failure-mode-driven recovery ladder for empty or truncated replies, model fallbacks, bounded completion caps, and per-report token budgets, with timing and routed-model logging</li>
+            <li>Extended the <b>Java platform services</b> on AWS (App Runner, DynamoDB): built daily and weekly patient report generation, caregiver alerting, and filtered conversation-history APIs, backed by service-level tests</li>
+            <li>Diagnosed and hotfixed production incidents, including <b>caregiver alerts silently suppressed</b> by malformed LLM JSON output and a report-retry loop</li>
+            <li>Delivered the caregiver web dashboard (Vue 3, TypeScript, Ionic): first-run onboarding wizard, patient information and medication management, reports with conversation transcripts, shareable reports, and fixes to password-reset and brute-force login weaknesses</li>
+            <li>Led <b>stack modernization</b> of the web and tablet apps (webpack to Vite, Ionic 6 to 8, Capacitor 4 to 7), adding a test harness first to guard against regressions</li>
+            <li>Replaced a licensed wake-word vendor on the Android tablet app with <b>custom-trained open-source wake-word models</b>; cut the APK from 234 MB to 6.1 MB and the web bundle from 13.3 MB to 3.6 MB</li>
+            <li>Added outage fallbacks for the third-party avatar and text-to-speech service (device voice, speech watchdog, stand-in avatar) and prototyped <b>realtime speech-to-speech</b> conversation with echo-gated interruption handling</li>
+            <li>Established the team's pull-request workflow, release pipeline fixes on AWS CodeBuild, and agent guidelines for AI-assisted development across four repositories</li>
           </ul>
-        </div>
+
+          <h3>Senior Software Engineer <span class="when">| Oct 2022 &ndash; present</span></h3>
+          <p class="where">Best Egg <span>| San Diego, CA (Remote)</span></p>
+          <ul>
+            <li><b>Designed and built a scalable feature platform (feature store) from scratch</b>, supporting both batch and online serving and eliminating train/serve skew across ML models</li>
+            <li>Implemented <b>point-in-time correct feature retrieval</b> and backfilling pipelines to ensure consistency between training and inference datasets</li>
+            <li>Developed <b>feature definitions, transformations, and validation frameworks</b> powering 1,500+ production features used across ML models and analytics</li>
+            <li>Built <b>low-latency feature serving patterns</b> and optimized data pipelines to improve retrieval performance and scalability</li>
+            <li>Enabled <b>self-service feature discovery, governance, and reuse</b>, increasing platform adoption by 30% across data science teams</li>
+            <li>Established <b>data quality checks, versioning, and lineage tracking</b> to ensure reliability and reproducibility of features</li>
+            <li>Partnered with data scientists to improve model performance, contributing to a <b>5% reduction in delinquency rates</b></li>
+            <li>Led adoption of <b>CI/CD and orchestration workflows</b> for feature pipelines and model readiness</li>
+          </ul>
+
+          <h3>Senior Consultant <span class="when">| Nov 2019 &ndash; Oct 2022</span></h3>
+          <p class="where">Sherpa Government Solutions <span>| San Diego, CA (Remote)</span></p>
+          <ul>
+            <li>Partnered with business stakeholders to translate complex requirements into <b>scalable data models and SQL-based data pipelines</b>, enabling downstream analytics and reporting systems</li>
+            <li>Led <b>end-to-end implementation of data solutions</b> for multiple clients, including schema design, transformation logic, and production deployment</li>
+            <li>Facilitated design workshops to define <b>data requirements, metrics, and data contracts</b>, ensuring alignment between technical systems and business needs</li>
+            <li>Built and optimized <b>analytical data layers (tables, views, stored procedures)</b> to support forecasting and decision-making workflows</li>
+            <li>Delivered <b>client training and onboarding</b> for technical and non-technical users, improving adoption of data platforms and reporting tools</li>
+            <li>Provided post-deployment support, troubleshooting data inconsistencies and improving system reliability in production environments</li>
+          </ul>
+
+          <h3>Senior Consultant (Department of Water Resources) <span class="when">| Apr 2018 &ndash; Oct 2019</span></h3>
+          <p class="where">LSI Consulting <span>| San Diego, CA (Hybrid)</span></p>
+          <ul>
+            <li>Served as the primary consultant supporting the <b>California Department of Water Resources</b>, partnering with business and technical stakeholders to deliver enterprise data and system integration initiatives</li>
+            <li>Translated business requirements into <b>technical specifications, data flows, and system designs</b> for enterprise implementations</li>
+            <li>Led testing and validation efforts by developing <b>test plans and data validation strategies</b>, ensuring system accuracy prior to production release</li>
+            <li>Coordinated cross-functional teams to resolve defects and ensure successful delivery of <b>production-ready data systems</b></li>
+            <li>Authored use cases and supported <b>user acceptance testing (UAT)</b> to validate that delivered solutions met business and data requirements</li>
+          </ul>
+
+          <h2>Education</h2>
+          <h3>Master of Science, Data Analytics (Data Engineering) <span class="when">| 2022 &ndash; 2024</span></h3>
+          <p class="where">Western Governors University <span>| Salt Lake City, UT</span></p>
+          <h3>Bachelor of Science, Finance <span class="when">| 2007 &ndash; 2011</span></h3>
+          <p class="where">San Diego State University <span>| San Diego, CA</span></p>
+
+          <h2>Certificates</h2>
+          <p>WGU Certificate: Advanced Data Modeling | WGU Certificate: Data Analytics Fundamentals | WGU Certificate: Data Preparation | Full-Stack Machine Learning with Metaflow</p>
+
+          <div class="webfooter no-print">
+            <hr>
+            <p>You are visitor number <span class="counter" id="counter">004816</span></p>
+            <p><a href="mailto:jordanlapid@gmail.com">E-mail the webmaster</a></p>
+            <p><span class="badge">Best viewed at 640 &times; 480</span><span class="badge">Made with Notepad</span><span class="badge">256 colours</span></p>
+          </div>
+        </main>
       </div>
+      <div class="status-bar desktop-only">Document: Done</div>
     </div>
-  </nav>
-  <!--/ Navigation--> 
-</header>
-<!--/ Header -->
-
-<div id="pageWrapper" class="en-portfolio"> 
-  <!-- Content Wrapper
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <div class="contentWrapper"> 
-    <!-- Home Section
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <section id="home" class="mainBanner banner-2 parallax clearfix" data-background="images/slider/20.jpg">
-      <div class="parallax-overlay bg-strip"></div>
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-lg-8 col-md-8 col-md-offset-2">
-            <div class="mainBanner-content text-center text-uppercase">
-              <h1>Jordan Lapid</h1>
-              <!-- <p> <span id="js-rotating" data-animation="rotateInDownLeft">Full Stack, Web, Software, Javascript</span><span> Developer</span> </p> -->
-              <!--<p>Tech Enthusiast</p>-->
-              <a href="#about-us" class="btn-bdr move marT50">About Me</a>
-              <!--<a href="#portfolio" class="btn-bdr move marT50">Samples</a>-->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!--/ Home Section--> 
-    
-    <!-- About us
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <section id="about-us" class="clearfix">
-      <div class="container">
-        <div class="row row-padding">
-          <div class="col-sm-5 col-sm-offset-7"> 
-            <!--Section Title-->
-            <div class="heading wow fadeIn" data-wow-delay=".2s" data-wow-duration="1s">
-              <div class="title-style-3">
-                <h2 class="text-uppercase"> About Me</h2>
-                <span class="title-spt"></span> </div>
-              <p>
-                Hi, my name is Jordan. I enjoy all things technology and have experience in building web applications, implementing business intelligence solutions, and providing data insights. I’ve always been passionate about utilizing code and data to identify issues, create solutions, and inform decisions. 
-              </p>
-              <p>
-                  Recently, my primary focus has been on building out end-to-end reporting solutions to support both ad hoc analysis and published documentation. It’s in my nature to be curious and solve problems. I am a lifelong learner, always looking to keep up with today's technologies.
-              </p>
-              </br>
-              <a href="https://github.com/jordanlapid/jordanlapid.github.io/raw/master/resume/resume.pdf" class="btn btn-dark">My Resume</a>
-            </div>
-            <!--/ Section Title--> 
-            <!--Progress bar-->
-            <!-- <div class="col-sm-11">
-              <div class="progress-wrapper marT50 wow fadeIn" data-wow-delay=".2s" data-wow-duration="1s">
-                <h5>I AM GOOD AT</h5>
-                <div class="skills marT50">
-                  <ul class="skill-bar">
-                    <li class="active progress">
-                      <div class="skill-bar-wrap">
-                        <div data-width="80" class="progress-bar text-uppercase" data-name="Branding"></div>
-                      </div>
-                    </li>
-                    <li class="active progress">
-                      <div class="skill-bar-wrap">
-                        <div data-width="100" class="progress-bar text-uppercase" data-name="Web Design"></div>
-                      </div>
-                    </li>
-                    <li class="active progress">
-                      <div class="skill-bar-wrap">
-                        <div data-width="85" class="progress-bar text-uppercase" data-name="Graphic Design"> </div>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div> -->
-            <!--/ Progress bar--> 
-          </div>
-        </div>
-      </div>
-      <!--Left Image-->
-      <div class="col-sm-6 hidden-xs leftAl img-holder-2 wow fadeIn" data-wow-delay=".4s" data-wow-duration=".8s" data-background="images/parallaxbg/19.jpg"></div>
-      <!--/ Left Image--> 
-    </section>
-    <!--/ About us--> 
-    
-
-    <!-- Portfolio Section
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <section id="portfolio" class="clearfix bgColor2">
-      <div class="container">
-        <div class="row row-padding">
-          <div class="col-md-6"> 
-            <!--Section Title-->
-            <div class="heading wow fadeIn" data-wow-delay=".2s" data-wow-duration="1s">
-              <!--<div class="title-style-3">
-                <h2 class="text-uppercase"> Samples</h2>
-                <span class="title-spt"></span> </div> -->
-            </div>
-            <!--/Section Title--> 
-          </div>
-          <!-- <div class="col-md-6 wow fadeInUp" data-wow-delay=".5s" data-wow-duration=".7s">
-            <div id="filters-container" class="cbp-l-filters-alignRight filters-2">
-              <div data-filter="*" class="cbp-filter-item-active cbp-filter-item"> All </div>
-              <div data-filter=".game" class="cbp-filter-item"> Game </div>
-              <div data-filter=".application" class="cbp-filter-item"> Application </div>
-            </div>
-          </div> -->
-          <div class="col-md-12"> 
-            <!--Grid Container-->
-            <div id="portfolio-grid-container" class="cbp-l-grid-projects marT15" data-caption="overlayBottomReveal" data-animation="slideLeft" data-gaphorizontal="38" data-gapvertical="50" data-logo="images/logo/logo-white.png"> 
-              <!--Project 1-->
-              <!-- <div class="cbp-item game"> <a href="ajax/portfolio1.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/1.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Street Fighter RPG</div>
-                      <div class="cbp-l-caption-desc">A Game in jQuery</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div> -->
-              <!--/ Project 1--> 
-
-              <!--Project 2-->
-              <!-- <div class="cbp-item application"> <a href="ajax/portfolio2.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/2.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">maxVal</div>
-                      <div class="cbp-l-caption-desc">Full Stack MERN Application</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 2--> 
-
-              <!--Project 3-->
-              <!--<div class="cbp-item application"> <a href="ajax/portfolio3.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/3.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Comic Book Gifs!</div>
-                      <div class="cbp-l-caption-desc">Bootstrap/Giphy API Web Application</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 3--> 
-
-              <!--Project 4-->
-              <!--<div class="cbp-item game"> <a href="ajax/portfolio4.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/4.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Clicky Game</div>
-                      <div class="cbp-l-caption-desc">A Memorization Game in React</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 4--> 
-
-              <!--Project 5-->
-              <!--<div class="cbp-item application"> <a href="ajax/portfolio5.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/5.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">The Bucket List</div>
-                      <div class="cbp-l-caption-desc">Full Stack Web Application</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 5--> 
-
-              <!--Project 6-->
-              <!-- <div class="cbp-item game"> <a href="ajax/portfolio6.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/6.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Nick Trivia</div>
-                      <div class="cbp-l-caption-desc">Mobile Responsive Trivia Game</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div> -->
-              <!--/ Project 6--> 
-
-              <!--Project 7-->
-              <!--<div class="cbp-item game"> <a href="ajax/portfolio7.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/7.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Hangman</div>
-                      <div class="cbp-l-caption-desc">Game of Thrones Style!</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 7--> 
-
-              <!--Project 8-->
-              <!--<div class="cbp-item application"> <a href="ajax/portfolio8.html" class="cbp-caption cbp-singlePage">
-                <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/8.jpg" alt=""> </div>
-                <div class="cbp-caption-activeWrap">
-                  <div class="cbp-l-caption-alignLeft">
-                    <div class="cbp-l-caption-body">
-                      <div class="cbp-l-caption-title">Beer-Ner</div>
-                      <div class="cbp-l-caption-desc">Choose your Booze</div>
-                    </div>
-                  </div>
-                </div>
-                </a> </div>-->
-              <!--/ Project 8--> 
-              
-              
-              <!--Project 9-->
-                <!--<div class="cbp-item application"> <a href="ajax/portfolio9.html" class="cbp-caption cbp-singlePage">
-                  <div class="cbp-caption-defaultWrap"> <img src="images/portfolio/9.jpg" alt=""> </div>
-                  <div class="cbp-caption-activeWrap">
-                    <div class="cbp-l-caption-alignLeft">
-                      <div class="cbp-l-caption-body">
-                        <div class="cbp-l-caption-title">Bamazon</div>
-                        <div class="cbp-l-caption-desc">Node.js/MySQL CLI Application</div>
-                      </div>
-                    </div>
-                  </div>
-                  </a> </div>-->                
-              <!--/ Project 9--> 
-            </div>
-            
-            <!--Load more-->
-            <!-- <div class="cbp-l-loadMore-button"> <a class="cbp-l-loadMore-button-link btn btn-dark" href="ajax/loadMore-3.html"> <span class="cbp-l-loadMore-button-defaultText">LOAD MORE</span> <span class="cbp-l-loadMore-button-loadingText">LOADING...</span> <span class="cbp-l-loadMore-button-noMoreLoading">NO MORE WORKS</span> </a> </div> -->
-            <!--/ Load more--> 
-          </div>
-        </div>
-      </div>
-    </section>
-    <!--/ Portfolio Section--> 
-    
-
-    <!-- Contact Section
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <section id="contact" class="clearfix">
-      <div class="container">
-        <div class="row row-padding">
-          <div class="col-md-6 left-col wow fadeInLeft" data-wow-delay=".4s" data-wow-duration=".8s"> 
-            <!--Section Title-->
-            <div class="heading">
-              <div class="title-style-3">
-                <div class="title-2">
-                  <h2 class="text-uppercase">Contact</h2>
-                  <span class="title-spt"></span> </div>
-              </div>
-              <!-- <p class="subHeading">Connect with me!</p> -->
-            </div>
-            <!--/Section Title-->
-            <div class="col-md-8" id="contact-form">
-              <form action="https://formspree.io/jordanlapid@gmail.com" method="POST" id="contactform" class="contact-form-portfolio clearfix clearfix">
-                <div class="clearfix"> 
-                  <!--Input Field-->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <div class="visible input-group">
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Name">
-                      </div>
-                    </div>
-                  </div>
-                  <!--/ Input Field--> 
-                  <!--Input Field-->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <div class="visible input-group">
-                        <input type="text" class="form-control" id="email" name="email" placeholder="Email">
-                      </div>
-                    </div>
-                  </div>
-                  <!--/ Input Field--> 
-                </div>
-                <div class="clearfix"> 
-                  <!--Input Field-->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <div class="visible input-group">
-                        <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone">
-                      </div>
-                    </div>
-                  </div>
-                  <!--/ Input Field--> 
-                  <!--Input Field-->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <div class="visible input-group">
-                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject">
-                      </div>
-                    </div>
-                  </div>
-                  <!--/ Input Field--> 
-                </div>
-                <!--Input Field-->
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <div class="visible input-group">
-                      <textarea class="form-control" rows="3" id="comments" name="comments" placeholder="Message"></textarea>
-                    </div>
-                  </div>
-                </div>
-                <!--/ Input Field--> 
-                <!--Submit Button-->
-                <div class="col-md-12">
-                  <div class="form-group last text-right">
-                    <input type="submit" class="submit btn btn-dark" value="Submit">
-                  </div>
-                </div>
-                <!--/ Submit Button-->
-              </form>
-            </div>
-          </div>
-          <div class="col-md-6 wow fadeInRight" data-wow-delay=".5s" data-wow-duration=".8s">
-            <div class="address-bg right-col" data-background="images/parallaxbg/1.jpg">
-              <div class="parallax-overlay bg-strip"></div>
-              <div class="address-block">
-                <address>
-                <p class="text-uppercase">Jordan Lapid</p>
-                <p class="text-uppercase">San Diego, CA</p>
-                <p class="text-uppercase"><a href="mailto:help@golothemes.com">jordanlapid@gmail.com</a></p>
-                <p class="text-uppercase">619 254 8447</p>
-                </address>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
-  <!--/ Content Wrapper--> 
 </div>
 
-<!-- Footer
-          –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-<footer class="clearfix bgColor1" id="page_footer">
-  <div class="container text-center">
-    <div class="row"> 
-      <!--Footer Social Icon-->
-      <ul class="footer-socials clearfix">
-        <li><a href="https://github.com/jordanlapid" class="foo_social"><i class="fa fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/jordan-lapid-56304b80/" class="foo_social"><i class="fa fa-linkedin"></i></a></li>
-        <li><a href="https://www.facebook.com/jordan.lapid" class="foo_social"><i class="fa fa-facebook"></i></a></li>
-      </ul>
-      <!--/ Footer Social Icon--> 
-    </div>
-  </div>
-</footer>
-<!--/ Footer--> 
-
-<!-- scripts
-          –––––––––––––––––––––––––––––––––––––––––––––––––– --> 
-<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script> 
-<script type="text/javascript" src="js/plugins/plugin.js"></script> 
-<script type="text/javascript" src="js/custom.js"></script> 
-
-<!--/ scripts-->
+<script src="js/desktop.js"></script>
 </body>
 </html>

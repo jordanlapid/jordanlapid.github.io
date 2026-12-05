@@ -555,6 +555,8 @@
     '    it as a PDF from there.',
     '  * "DOOM" in the Games group is the real 1993',
     '    shareware episode.',
+    '  * "PizzaCalc" in Accessories works out pizza dough,',
+    '    flour blends and bake times.',
     '  * "Control Panel" changes the colours. Try Hot Dog',
     '    Stand.',
     '  * Leave the mouse alone for a couple of minutes and',
@@ -780,7 +782,12 @@
     return g;
   }
 
-  makeGroup('Games', 170, 160, 200, 130, [[ICONS.doom, 'DOOM', launchDoom]]);
+  var launchPizza = single('pizza', function (gone) {
+    return window.PizzaCalc.open({ el: el, createWindow: createWindow, dialog: dialog, desktop: desktop, view: view, onClose: gone });
+  });
+
+  makeGroup('Games', 180, 160, 170, 130, [[ICONS.doom, 'DOOM', launchDoom]]);
+  if (window.PizzaCalc) makeGroup('Accessories', 8, 160, 165, 130, [[window.PizzaCalc.icon, 'PizzaCalc', launchPizza]]);
   makeGroup('Main', 8, 8, 330, 140, [
     [ICONS.web, 'My Resume', launchResume],
     [ICONS.notepad, 'Read Me', launchReadme],

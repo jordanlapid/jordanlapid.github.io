@@ -487,16 +487,31 @@
     var blendMessage = '';
 
     function flourById(id) { return FLOURS.filter(function (f) { return f.id === id; })[0]; }
+    // Brand names are left off inside a brand's own group, so put them back.
+    function flourLabel(f) { return f.brand && f.name.indexOf(f.brand) !== 0 && !f.generic ? f.brand + ' ' + f.name : f.name; }
+    function flourRow(id, percent) { var f = flourById(id); return { id: f.id, name: flourLabel(f), protein: f.protein, percent: percent }; }
 
     function drawFlours() {
       flourRows.textContent = '';
       state.flours.forEach(function (row, i) {
         var line = el('div', 'pz-flour');
-        var s = select(FLOURS.map(function (f) {
-          return [f.id, f.custom ? f.name : f.name + ' (' + (f.approx ? '~' : '') + f.protein + '%)'];
-        }), row.id, function (v) {
-          var f = flourById(v);
-          row.id = v; row.name = f.custom ? 'Other flour' : f.name; row.protein = f.protein;
+        var s = el('select');
+        var groups = {};
+        FLOURS.forEach(function (f) {
+          var opt = el('option', null, f.custom ? f.name : f.name + ' (' + (f.approx ? '~' : '') + f.protein + '%)');
+          opt.value = f.id;
+          if (!f.brand) { s.appendChild(opt); return; }
+          if (!groups[f.brand]) {
+            groups[f.brand] = el('optgroup');
+            groups[f.brand].label = f.brand;
+            s.appendChild(groups[f.brand]);
+          }
+          groups[f.brand].appendChild(opt);
+        });
+        s.value = row.id;
+        s.addEventListener('change', function () {
+          var f = flourById(s.value);
+          row.id = f.id; row.name = f.custom ? 'Other flour' : flourLabel(f); row.protein = f.protein;
           blendMessage = '';
           drawFlours(); update();
         });

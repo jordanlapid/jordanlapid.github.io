@@ -57,7 +57,7 @@
           <div class="construction no-print" aria-hidden="true"><b>THIS PAGE IS ALWAYS UNDER CONSTRUCTION</b></div>
 
           <h2>Summary</h2>
-          <p>Senior Software Engineer with 10+ years building production software, data platforms, and AI systems in healthcare, financial services, and government. Currently ships a production LLM voice companion for patients and caregivers end to end: Python AI engine, Java platform services on AWS, and web and Android clients. Experienced in model routing, prompt and context design, tool calling, automated evaluation, and fallback guardrails for LLM applications, plus ML feature platforms serving 1,500+ production features. Combines hands-on engineering with a consultative approach to turn business workflows into reliable, measurable software.</p>
+          <p>Senior Software Engineer with 10+ years building production software, data platforms, and AI systems in healthcare, financial services, and government. Experienced in model routing, prompt and context design, tool calling, automated evaluation, and fallback guardrails for LLM applications, plus ML feature platforms serving 1,500+ production features. Combines hands-on engineering with a consultative approach to turn business workflows into reliable, measurable software.</p>
 
           <h2>Skills</h2>
           <dl>
@@ -76,23 +76,6 @@
           </dl>
 
           <h2>Professional Experience</h2>
-
-          <h3>Software Engineer, AI and Full-Stack (Consultant) <span class="when">| Nov 2025 &ndash; present</span></h3>
-          <p class="where">AivaCare (Givatar, Inc.) <span>| Remote</span></p>
-          <p>AivaCare is an AI voice companion on a tablet that runs wellness check-ins and conversation with patients and reports to their caregivers and care network.</p>
-          <ul>
-            <li>Build and operate the <b>production LLM conversation engine</b> (Python, FastAPI, async and streaming) behind patient wellness check-ins, general chat, games, and caregiver reports and alerts</li>
-            <li>Designed <b>per-task model routing</b> and a <b>prompt-ownership contract</b> between the Java platform and the AI engine: personas sent as system prompts, conversation history isolated by session type, and tool calling (live weather, air quality, time) limited to the flows that need it</li>
-            <li>Built an <b>automated before/after evaluation harness</b> with simulated patient personas, paired runs, a measured noise floor, and zero-tolerance safety gates (for example, a patient mentioning 911); used it to gate every model and prompt change</li>
-            <li>Engineered <b>reliability guardrails for reasoning models</b>: a failure-mode-driven recovery ladder for empty or truncated replies, model fallbacks, bounded completion caps, and per-report token budgets, with timing and routed-model logging</li>
-            <li>Extended the <b>Java platform services</b> on AWS (App Runner, DynamoDB): built daily and weekly patient report generation, caregiver alerting, and filtered conversation-history APIs, backed by service-level tests</li>
-            <li>Diagnosed and hotfixed production incidents, including <b>caregiver alerts silently suppressed</b> by malformed LLM JSON output and a report-retry loop</li>
-            <li>Delivered the caregiver web dashboard (Vue 3, TypeScript, Ionic): first-run onboarding wizard, patient information and medication management, reports with conversation transcripts, shareable reports, and fixes to password-reset and brute-force login weaknesses</li>
-            <li>Led <b>stack modernization</b> of the web and tablet apps (webpack to Vite, Ionic 6 to 8, Capacitor 4 to 7), adding a test harness first to guard against regressions</li>
-            <li>Replaced a licensed wake-word vendor on the Android tablet app with <b>custom-trained open-source wake-word models</b>; cut the APK from 234 MB to 6.1 MB and the web bundle from 13.3 MB to 3.6 MB</li>
-            <li>Added outage fallbacks for the third-party avatar and text-to-speech service (device voice, speech watchdog, stand-in avatar) and prototyped <b>realtime speech-to-speech</b> conversation with echo-gated interruption handling</li>
-            <li>Established the team's pull-request workflow, release pipeline fixes on AWS CodeBuild, and agent guidelines for AI-assisted development across four repositories</li>
-          </ul>
 
           <h3>Senior Software Engineer <span class="when">| Oct 2022 &ndash; present</span></h3>
           <p class="where">Best Egg <span>| San Diego, CA (Remote)</span></p>
